@@ -68,4 +68,4 @@ State as of Oct 17: repo is public on GitHub with an MIT license; `main` has the
 
 - [ ] Fill every required Devpost field, preview, submit by **Oct 22**
 - [ ] After submitting: open the Devpost page logged out; video plays, repo and app links work
-- [ ] After judging (Nov 20+): remove `demo_passcode`, rotate `mcp_key`, decide whether to keep the stack running (`cdk destroy` keeps the table and secret)
+- [x] After judging (Nov 20+): remove `demo_passcode`, rotate `mcp_key`, decide whether to keep the stack running (`cdk destroy` keeps the table and secret). Stack, table and secrets were deleted Dec 6, 2026 ([teardown.md](teardown.md)), which removed `demo_passcode` and `mcp_key` with them
