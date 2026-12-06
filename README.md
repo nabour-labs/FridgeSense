@@ -107,11 +107,10 @@ Built for the Ring and Alexa+ tracks and the AWS Builder challenge. Everything r
 Hackathon notes: [product feedback](docs/product-feedback.md) and [friction log](docs/friction-log.md).
 
 ## Try it
-- App: **https://d1wh1n5au8p2h1.cloudfront.net/** (open it on a phone and add it to the home screen)
-- Demo passcode: **NabourLabs**
 
+> **The live demo is offline.** The AWS stack was torn down on Dec 6, 2026, after judging (see [docs/teardown.md](docs/teardown.md)). To try FridgeSense, deploy your own copy with [Setup](#setup-deploy-and-link-a-ring-camera).
 
-The demo passcode signs in **read-only** to the live fridge: the current inventory, door openings day by day (stills for the last 7 days), items waiting for confirmation, and open/close stats. A "Demo · read-only" badge shows on every screen; confirming, editing and fixing counts are disabled.
+During judging, a demo passcode signed in **read-only** to the live fridge: the current inventory, door openings day by day (stills for the last 7 days), items waiting for confirmation, and open/close stats. A "Demo · read-only" badge shows on every screen; confirming, editing and fixing counts are disabled.
 
 ## Setup: deploy and link a Ring camera
 
@@ -279,7 +278,7 @@ Keep Ring active and use the fridge normally during judging (Nov 9–20) so the 
 set -a; source .env; set +a; cd infra && npx cdk destroy
 ```
 
-The DynamoDB table and the `fridgesense/ring-app` secret are kept; delete them in the console if you no longer need them.
+The DynamoDB table and the `fridgesense/ring-app` secret are kept; delete them in the console if you no longer need them. For a full teardown, including the outside services and leftover log groups, follow [docs/teardown.md](docs/teardown.md).
 
 ## Features
 
@@ -420,7 +419,7 @@ cdk deploy -c debugTraces=false
 
 ## Costs
 
-AWS costs come out of pocket, so only real door openings reach Nova and every paid call logs what it cost. A typical opening costs about a fifth of a cent: roughly $0.0014 for Nova, $0.001 per still for face detection (up to 4 stills) and $0.001 to $0.002 for blurring the clip. Motion without an opening costs only the Lambda time of the door check.
+AWS costs come out of pocket, so only real door openings reach Nova and every paid call logs what it cost. A typical opening costs about half a a fifth of a cent: roughly $0.0014 for Nova, $0.001 per still for face detection (up to 4 stills) and $0.001 to $0.002 for blurring the clip. Motion without an opening costs only the Lambda time of the door check.
 
 ### Nova cost per opening
 
